@@ -11,8 +11,10 @@ WORKDIR /app
 COPY . .
 RUN mkdir -p bootstrap/cache storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views \
  && composer install --no-dev --optimize-autoloader --no-interaction \
+ && cp .env.example .env && php artisan key:generate --force \
+ && php artisan wayfinder:generate --with-form \
  && npm ci && npm run build \
- && rm -rf node_modules
+ && rm -rf node_modules .env
 RUN setcap -r /usr/local/bin/frankenphp || true
 
 CMD ["sh", "-c", "php artisan migrate --force && php artisan app:make-admin && frankenphp php-server --root public/ --listen :${PORT:-10000}"]
