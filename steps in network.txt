@@ -1,0 +1,6 @@
+Press Win + R, enter wf.msc, and press Enter.
+Select Inbound Rules → New Rule…
+Choose Port → TCP → local port 8000.
+Choose Allow the connection.
+On Scope, limit remote IPs to 192.168.137.0/24 and local IP to 192.168.137.1.
+Name the rule, for example, “Asset Tracker hotspot”.
